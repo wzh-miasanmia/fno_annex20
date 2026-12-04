@@ -1,9 +1,11 @@
+from base64 import b64encode
+
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from inference import ROOM, SOURCE_BOUNDS, axes, load_predictor
+from inference import ROOT, ROOM, SOURCE_BOUNDS, axes, load_predictor
 from inverse import SourceLocator, sample_measurements
 
 
@@ -194,7 +196,15 @@ def main():
         [data-testid="stMainBlockContainer"] { max-width: 1080px; padding-top: 2.5rem; }
         </style>
     """)
-    st.title("Annex 20")
+    title, brand = st.columns([4, 1], vertical_alignment="center")
+    title.title("Annex 20")
+    logo = b64encode((ROOT / "assets/hri-logo.jpg").read_bytes()).decode("ascii")
+    brand.html(
+        '<div style="text-align:right">'
+        f'<img src="data:image/jpeg;base64,{logo}" alt="Hermann-Rietschel-Institut, TU Berlin" '
+        'style="display:inline-block;width:min(100%,150px);height:auto">'
+        '</div>'
+    )
     st.write("Explore the paper’s concentration predictions and source recovery at a fixed inlet speed of **0.2 m/s**.")
     st.markdown(f"[Read the paper · Building and Environment]({PAPER})")
     view = st.segmented_control("View", ["Forward prediction", "Source localization"], default="Forward prediction")
