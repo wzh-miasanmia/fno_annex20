@@ -118,6 +118,7 @@ source shape/size. The variable-inlet appendix uses a separately trained model;
 it does not establish arbitrary geometry or boundary-condition transfer. No
 new scientific results are introduced by this code cleanup.
 
-Citation metadata is in [CITATION.cff](CITATION.cff). A DOI will be added when the
-final publication identifier is confirmed. No new code license has been assigned
+Citation metadata is in [CITATION.cff](CITATION.cff).
+The journal article DOI is [10.1016/j.buildenv.2026.115451](https://doi.org/10.1016/j.buildenv.2026.115451).
+No new code license has been assigned
 as part of this cleanup.
